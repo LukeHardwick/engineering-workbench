@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-test/
+*.vsix
+.DS_Store
+*.log
+coverage/
+profiles/
+test/e2e/screenshots/
+.vscode-test/
+release/

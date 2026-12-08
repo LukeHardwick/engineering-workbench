@@ -1,0 +1,37 @@
+{
+  "name": "team-vscode-extensions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Internal monorepo of VS Code extensions for our simulation engineering team (Atlassian Single Pane of Glass, future DDS/HLA & dev workflow tools).",
+  "workspaces": [
+    "packages/*",
+    "extensions/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "watch": "npm run watch -w engineering-workbench",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p test/tsconfig.json --noEmit",
+    "lint": "oxlint -c .oxlintrc.json packages extensions test",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "tsc -p test/tsconfig.json && node --test test/dist/test/e2e/*.e2e.test.js",
+    "test:vscode": "tsc -p test/tsconfig.json && node test/dist/test/vscode-e2e/runTests.js",
+    "bench": "npm run bench --workspaces --if-present",
+    "profile": "npm run profile --workspaces --if-present",
+    "package": "npm run package --workspaces --if-present",
+    "release:bundle": "npm run package -w engineering-workbench && node scripts/bundle-release.mjs",
+    "check": "npm run build && npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "esbuild-svelte": "^0.9.3",
+    "oxlint": "latest",
+    "playwright-core": "^1.65.2",
+    "svelte": "^5.0.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}

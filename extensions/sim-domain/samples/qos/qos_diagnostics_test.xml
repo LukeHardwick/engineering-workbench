@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Intentional diagnostics test DDS QoS XML file.
+  Expected diagnostics in VS Code Problems panel:
+  1. qos.durabilityWithBestEffort   (TRANSIENT_LOCAL + BEST_EFFORT on MisconfiguredWriter)
+  2. qos.resourceLimitsInconsistent (max_samples_per_instance > max_samples)
+  3. qos.depthExceedsResourceLimits (history.depth > max_samples_per_instance)
+  4. qos.deadlineLessThanFilter     (deadline 100ms < time_based_filter 500ms)
+  5. qos.rxoMismatch                (BEST_EFFORT writer vs RELIABLE reader; SHARED vs EXCLUSIVE)
+  6. qos.invalidReliability         (typo RELIABLE_QOS on TypoProfile)
+-->
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <qos_library name="DiagnosticsTestLib">
+    <qos_profile name="MisconfiguredRxoProfile">
+      <datawriter_qos>
+        <reliability>
+          <kind>BEST_EFFORT_RELIABILITY_QOS</kind>
+        </reliability>
+        <durability>
+          <kind>TRANSIENT_LOCAL_DURABILITY_QOS</kind>
+        </durability>
+        <history>
+          <kind>KEEP_LAST_HISTORY_QOS</kind>
+          <depth>64</depth>
+        </history>
+        <resource_limits>
+          <max_samples>16</max_samples>
+          <max_samples_per_instance>32</max_samples_per_instance>
+        </resource_limits>
+        <ownership>
+          <kind>SHARED_OWNERSHIP_QOS</kind>
+        </ownership>
+      </datawriter_qos>
+      <datareader_qos>
+        <reliability>
+          <kind>RELIABLE_RELIABILITY_QOS</kind>
+        </reliability>
+        <durability>
+          <kind>TRANSIENT_LOCAL_DURABILITY_QOS</kind>
+        </durability>
+        <deadline>
+          <period>
+            <sec>0</sec>
+            <nanosec>100000000</nanosec>
+          </period>
+        </deadline>
+        <time_based_filter>
+          <minimum_separation>
+            <sec>0</sec>
+            <nanosec>500000000</nanosec>
+          </minimum_separation>
+        </time_based_filter>
+        <ownership>
+          <kind>EXCLUSIVE_OWNERSHIP_QOS</kind>
+        </ownership>
+      </datareader_qos>
+    </qos_profile>
+
+    <qos_profile name="TypoProfile">
+      <datawriter_qos>
+        <reliability>
+          <kind>RELIABLE_QOS</kind>
+        </reliability>
+      </datawriter_qos>
+    </qos_profile>
+  </qos_library>
+</dds>

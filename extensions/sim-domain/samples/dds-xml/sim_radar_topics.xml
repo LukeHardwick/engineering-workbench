@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <types>
+    <module name="SimXml">
+      <struct name="RadarTrack" topLevel="true">
+        <member name="track_id" type="uint32" key="true" id="1"/>
+        <member name="sensor_id" type="uint16" key="true" id="2"/>
+        <member name="classification" type="nonBasic" nonBasicTypeName="SimXml::TrackClassification" id="3"/>
+        <member name="position" type="nonBasic" nonBasicTypeName="SimXml::GeoPoint" id="4"/>
+        <member name="speed_mps" type="float32" id="5"/>
+        <member name="heading_deg" type="float32" id="6"/>
+        <member name="snr_db" type="float32" optional="true" id="7"/>
+        <member name="callsign" type="string" stringMaxLength="32" optional="true" id="8"/>
+      </struct>
+
+      <struct name="WeaponStatus" topLevel="true">
+        <member name="platform_ref" type="nonBasic" nonBasicTypeName="SimXml::EntityRef" key="true" id="1"/>
+        <member name="station_index" type="uint8" key="true" id="2"/>
+        <member name="armed" type="boolean" id="3"/>
+        <member name="rounds_remaining" type="uint16" id="4"/>
+        <member name="weapon_name" type="string" stringMaxLength="48" id="5"/>
+      </struct>
+
+      <struct name="MissionOrder" topLevel="true">
+        <member name="order_uuid" type="string" stringMaxLength="36" key="true" id="1"/>
+        <member name="assigned_unit" type="nonBasic" nonBasicTypeName="SimXml::EntityRef" id="2"/>
+        <member name="sensor_mode" type="nonBasic" nonBasicTypeName="SimXml::SensorMode" id="3"/>
+        <member name="waypoints" type="nonBasic" nonBasicTypeName="SimXml::GeoPoint" sequenceMaxLength="64" id="4"/>
+      </struct>
+    </module>
+  </types>
+
+  <domain_library name="SimDomainLib">
+    <domain name="TacticalSimDomain" domain_id="42">
+      <register_type name="RadarTrackType" type_ref="SimXml::RadarTrack"/>
+      <register_type name="WeaponStatusType" type_ref="SimXml::WeaponStatus"/>
+      <register_type name="MissionOrderType" type_ref="SimXml::MissionOrder"/>
+
+      <topic name="sim/sensors/radar_tracks" register_type_ref="RadarTrackType"/>
+      <topic name="sim/warfare/weapon_status" register_type_ref="WeaponStatusType"/>
+      <topic name="sim/c2/mission_orders" register_type_ref="MissionOrderType"/>
+    </domain>
+  </domain_library>
+</dds>

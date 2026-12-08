@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelIdentification>
+    <name>RPR-Foundation</name>
+    <type>FOM</type>
+    <version>2.0</version>
+    <purpose>Core RPR-FOM 2.0 foundation object classes and shared simulation data types.</purpose>
+  </modelIdentification>
+
+  <objects>
+    <objectClass>
+      <name>HLAobjectRoot</name>
+      <objectClass>
+        <name>BaseEntity</name>
+        <sharing>PublishSubscribe</sharing>
+        <semantics>Root class for simulated physical and aggregate entities in the synthetic environment.</semantics>
+        <attribute>
+          <name>EntityType</name>
+          <dataType>EntityTypeStruct</dataType>
+          <updateType>Static</updateType>
+          <ownership>NoTransfer</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAreliable</transportation>
+          <order>Receive</order>
+          <semantics>SISO-REF-010 DIS entity type enumeration (kind, domain, country, category, subcategory, specific, extra).</semantics>
+        </attribute>
+        <attribute>
+          <name>EntityIdentifier</name>
+          <dataType>EntityIdentifierStruct</dataType>
+          <updateType>Static</updateType>
+          <ownership>NoTransfer</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAreliable</transportation>
+          <order>Receive</order>
+          <semantics>Unique identifier composed of Site ID, Application ID, and Entity Number.</semantics>
+        </attribute>
+        <attribute>
+          <name>IsPartOf</name>
+          <dataType>IsPartOfStruct</dataType>
+          <updateType>Conditional</updateType>
+          <ownership>DivestAcquire</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAreliable</transportation>
+          <order>Receive</order>
+          <semantics>Identifies host entity if this entity is attached as a part.</semantics>
+        </attribute>
+        <attribute>
+          <name>Spatial</name>
+          <dataType>SpatialVariantStruct</dataType>
+          <updateType>Conditional</updateType>
+          <ownership>DivestAcquire</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAbestEffort</transportation>
+          <order>TimeStamp</order>
+          <semantics>Dead-reckoning spatial state (world location, orientation, linear/angular velocity &amp; acceleration).</semantics>
+        </attribute>
+        <attribute>
+          <name>RelativeSpatial</name>
+          <dataType>SpatialVariantStruct</dataType>
+          <updateType>Conditional</updateType>
+          <ownership>DivestAcquire</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAbestEffort</transportation>
+          <order>TimeStamp</order>
+          <semantics>Spatial state relative to host entity when attached.</semantics>
+        </attribute>
+
+        <objectClass>
+          <name>PhysicalEntity</name>
+          <sharing>PublishSubscribe</sharing>
+          <semantics>A simulated physical object with mass, force affiliation, damage state, and articulated parts.</semantics>
+          <attribute>
+            <name>AlternateEntityType</name>
+            <dataType>EntityTypeStruct</dataType>
+            <updateType>Conditional</updateType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+            <semantics>Disguised or alternate entity type perceived by observers.</semantics>
+          </attribute>
+          <attribute>
+            <name>ForceIdentifier</name>
+            <dataType>ForceIdentifierEnum8</dataType>
+            <updateType>Conditional</updateType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+            <semantics>Force affiliation (Friendly, Opposing, Neutral, Other).</semantics>
+          </attribute>
+          <attribute>
+            <name>DamageState</name>
+            <dataType>DamageStatusEnum32</dataType>
+            <updateType>Conditional</updateType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+            <semantics>Current structural damage state of the physical entity.</semantics>
+          </attribute>
+          <attribute>
+            <name>Marking</name>
+            <dataType>MarkingStruct</dataType>
+            <updateType>Static</updateType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+            <semantics>11-byte tactical callsign or hull/tail marking.</semantics>
+          </attribute>
+          <attribute>
+            <name>SmokePlumePresent</name>
+            <dataType>HLAboolean</dataType>
+            <updateType>Conditional</updateType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+            <semantics>Whether a smoke plume is currently emanating from the entity.</semantics>
+          </attribute>
+          <attribute>
+            <name>FlamesPresent</name>
+            <dataType>HLAboolean</dataType>
+            <updateType>Conditional</updateType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+            <semantics>Whether visible flames are present on the entity.</semantics>
+          </attribute>
+          <attribute>
+            <name>Immobilized</name>
+            <dataType>HLAboolean</dataType>
+            <updateType>Conditional</updateType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+            <semantics>Whether mobility kill has immobilized the entity.</semantics>
+          </attribute>
+          <attribute>
+            <name>PowerPlantOn</name>
+            <dataType>HLAboolean</dataType>
+            <updateType>Conditional</updateType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+            <semantics>Whether the main power plant is active.</semantics>
+          </attribute>
+          <attribute>
+            <name>ArticulatedParametersArray</name>
+            <dataType>ArticulatedParameterStructArray</dataType>
+            <updateType>Conditional</updateType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAbestEffort</transportation>
+            <order>Receive</order>
+            <semantics>Turret azimuth, gun elevation, landing gear, and attached part states.</semantics>
+          </attribute>
+        </objectClass>
+
+        <objectClass>
+          <name>AggregateEntity</name>
+          <sharing>PublishSubscribe</sharing>
+          <semantics>A grouped formation of entities (e.g., platoon, squadron, task force).</semantics>
+          <attribute>
+            <name>AggregateMarking</name>
+            <dataType>MarkingStruct</dataType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+          </attribute>
+          <attribute>
+            <name>AggregateState</name>
+            <dataType>AggregateStateEnum8</dataType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+          </attribute>
+          <attribute>
+            <name>Dimensions</name>
+            <dataType>DimensionVectorStruct</dataType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+          </attribute>
+          <attribute>
+            <name>ForceIdentifier</name>
+            <dataType>ForceIdentifierEnum8</dataType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+          </attribute>
+          <attribute>
+            <name>NumberOfSilentEntities</name>
+            <dataType>UnsignedInteger16</dataType>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>Receive</order>
+          </attribute>
+        </objectClass>
+      </objectClass>
+    </objectClass>
+  </objects>
+
+  <dataTypes>
+    <basicDataRepresentations>
+      <basicData>
+        <name>UnsignedShort</name>
+        <encoding>16-bit unsigned integer big-endian</encoding>
+        <interpretation>Unsigned 16-bit integer (0..65535).</interpretation>
+      </basicData>
+      <basicData>
+        <name>UnsignedLong</name>
+        <encoding>32-bit unsigned integer big-endian</encoding>
+        <interpretation>Unsigned 32-bit integer.</interpretation>
+      </basicData>
+    </basicDataRepresentations>
+
+    <simpleDataTypes>
+      <simpleData>
+        <name>UnsignedInteger8</name>
+        <representation>HLAoctet</representation>
+        <units>NA</units>
+        <semantics>Unsigned 8-bit integer.</semantics>
+      </simpleData>
+      <simpleData>
+        <name>UnsignedInteger16</name>
+        <representation>UnsignedShort</representation>
+        <units>NA</units>
+        <semantics>Unsigned 16-bit integer.</semantics>
+      </simpleData>
+      <simpleData>
+        <name>UnsignedInteger32</name>
+        <representation>UnsignedLong</representation>
+        <units>NA</units>
+        <semantics>Unsigned 32-bit integer.</semantics>
+      </simpleData>
+      <simpleData>
+        <name>MeterFloat64</name>
+        <representation>HLAfloat64BE</representation>
+        <units>m</units>
+        <semantics>Distance or coordinate component in meters (WGS-84 ECEF).</semantics>
+      </simpleData>
+      <simpleData>
+        <name>MeterFloat32</name>
+        <representation>HLAfloat32BE</representation>
+        <units>m</units>
+        <semantics>Single-precision distance or dimension in meters.</semantics>
+      </simpleData>
+      <simpleData>
+        <name>VelocityMeterPerSecondFloat32</name>
+        <representation>HLAfloat32BE</representation>
+        <units>m/s</units>
+        <semantics>Linear velocity component in meters per second.</semantics>
+      </simpleData>
+      <simpleData>
+        <name>AccelerationMeterPerSecondSquaredFloat32</name>
+        <representation>HLAfloat32BE</representation>
+        <units>m/s^2</units>
+        <semantics>Linear acceleration component in meters per second squared.</semantics>
+      </simpleData>
+      <simpleData>
+        <name>AngleRadianFloat32</name>
+        <representation>HLAfloat32BE</representation>
+        <units>rad</units>
+        <semantics>Euler angle in radians.</semantics>
+      </simpleData>
+      <simpleData>
+        <name>AngularVelocityRadianPerSecondFloat32</name>
+        <representation>HLAfloat32BE</representation>
+        <units>rad/s</units>
+        <semantics>Body-frame angular rate in radians per second.</semantics>
+      </simpleData>
+      <simpleData>
+        <name>FrequencyHertzFloat32</name>
+        <representation>HLAfloat32BE</representation>
+        <units>Hz</units>
+        <semantics>Electromagnetic carrier or PRF frequency in Hertz.</semantics>
+      </simpleData>
+      <simpleData>
+        <name>PowerDecibelMilliwattFloat32</name>
+        <representation>HLAfloat32BE</representation>
+        <units>dBm</units>
+        <semantics>Effective radiated power in dBm.</semantics>
+      </simpleData>
+    </simpleDataTypes>
+
+    <enumeratedDataTypes>
+      <enumeratedData>
+        <name>ForceIdentifierEnum8</name>
+        <representation>HLAoctet</representation>
+        <semantics>Tactical force affiliation.</semantics>
+        <enumerator><name>Other</name><value>0</value></enumerator>
+        <enumerator><name>Friendly</name><value>1</value></enumerator>
+        <enumerator><name>Opposing</name><value>2</value></enumerator>
+        <enumerator><name>Neutral</name><value>3</value></enumerator>
+        <enumerator><name>Friendly_2</name><value>4</value></enumerator>
+        <enumerator><name>Opposing_2</name><value>5</value></enumerator>
+      </enumeratedData>
+      <enumeratedData>
+        <name>DamageStatusEnum32</name>
+        <representation>UnsignedLong</representation>
+        <semantics>Structural damage level of a physical entity.</semantics>
+        <enumerator><name>NoDamage</name><value>0</value></enumerator>
+        <enumerator><name>SlightDamage</name><value>1</value></enumerator>
+        <enumerator><name>ModerateDamage</name><value>2</value></enumerator>
+        <enumerator><name>Destroyed</name><value>3</value></enumerator>
+      </enumeratedData>
+      <enumeratedData>
+        <name>DeadReckoningAlgorithmEnum8</name>
+        <representation>HLAoctet</representation>
+        <semantics>IEEE 1278.1 dead reckoning extrapolation model.</semantics>
+        <enumerator><name>Other</name><value>0</value></enumerator>
+        <enumerator><name>Static</name><value>1</value></enumerator>
+        <enumerator><name>DRM_FPW</name><value>2</value><semantics>Fixed orientation, world-frame velocity.</semantics></enumerator>
+        <enumerator><name>DRM_RPW</name><value>3</value><semantics>Rotating orientation, world-frame velocity.</semantics></enumerator>
+        <enumerator><name>DRM_RVW</name><value>4</value><semantics>Rotating orientation, world-frame velocity &amp; acceleration.</semantics></enumerator>
+        <enumerator><name>DRM_FVW</name><value>5</value><semantics>Fixed orientation, world-frame velocity &amp; acceleration.</semantics></enumerator>
+      </enumeratedData>
+      <enumeratedData>
+        <name>AggregateStateEnum8</name>
+        <representation>HLAoctet</representation>
+        <enumerator><name>Other</name><value>0</value></enumerator>
+        <enumerator><name>Aggregated</name><value>1</value></enumerator>
+        <enumerator><name>Disaggregated</name><value>2</value></enumerator>
+        <enumerator><name>FullyDisaggregated</name><value>3</value></enumerator>
+        <enumerator><name>PseudoDisaggregated</name><value>4</value></enumerator>
+      </enumeratedData>
+      <enumeratedData>
+        <name>MarkingEncodingEnum8</name>
+        <representation>HLAoctet</representation>
+        <enumerator><name>Other</name><value>0</value></enumerator>
+        <enumerator><name>ASCII</name><value>1</value></enumerator>
+        <enumerator><name>ArmyMarkingCCTT</name><value>2</value></enumerator>
+        <enumerator><name>DigitChevron</name><value>3</value></enumerator>
+      </enumeratedData>
+    </enumeratedDataTypes>
+
+    <arrayDataTypes>
+      <arrayData>
+        <name>MarkingDataArray11</name>
+        <dataType>HLAbyte</dataType>
+        <cardinality>11</cardinality>
+        <encoding>HLAfixedArray</encoding>
+        <semantics>Fixed 11-byte tactical marking string.</semantics>
+      </arrayData>
+      <arrayData>
+        <name>UUIDArrayOfHLAbyte16</name>
+        <dataType>HLAbyte</dataType>
+        <cardinality>16</cardinality>
+        <encoding>HLAfixedArray</encoding>
+        <semantics>RFC 4122 128-bit UUID.</semantics>
+      </arrayData>
+      <arrayData>
+        <name>ArticulatedParameterStructArray</name>
+        <dataType>ArticulatedParameterStruct</dataType>
+        <cardinality>Dynamic</cardinality>
+        <encoding>HLAvariableArray</encoding>
+        <semantics>Variable-length array of articulated or attached part records.</semantics>
+      </arrayData>
+    </arrayDataTypes>
+
+    <fixedRecordDataTypes>
+      <fixedRecordData>
+        <name>FederateIdentifierStruct</name>
+        <semantics>DIS Site and Application pair identifying a federate.</semantics>
+        <field><name>SiteID</name><dataType>UnsignedInteger16</dataType></field>
+        <field><name>ApplicationID</name><dataType>UnsignedInteger16</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>EntityIdentifierStruct</name>
+        <semantics>Globally unique DIS/RPR entity identifier.</semantics>
+        <field><name>FederateIdentifier</name><dataType>FederateIdentifierStruct</dataType></field>
+        <field><name>EntityNumber</name><dataType>UnsignedInteger16</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>EntityTypeStruct</name>
+        <semantics>7-tuple SISO-REF-010 entity classification.</semantics>
+        <field><name>EntityKind</name><dataType>UnsignedInteger8</dataType></field>
+        <field><name>Domain</name><dataType>UnsignedInteger8</dataType></field>
+        <field><name>CountryCode</name><dataType>UnsignedInteger16</dataType></field>
+        <field><name>Category</name><dataType>UnsignedInteger8</dataType></field>
+        <field><name>Subcategory</name><dataType>UnsignedInteger8</dataType></field>
+        <field><name>Specific</name><dataType>UnsignedInteger8</dataType></field>
+        <field><name>Extra</name><dataType>UnsignedInteger8</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>IsPartOfStruct</name>
+        <field><name>HostEntityIdentifier</name><dataType>EntityIdentifierStruct</dataType></field>
+        <field><name>StationName</name><dataType>UnsignedInteger16</dataType></field>
+        <field><name>StationNumber</name><dataType>UnsignedInteger16</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>WorldLocationStruct</name>
+        <semantics>Geocentric ECEF coordinates in meters.</semantics>
+        <field><name>X</name><dataType>MeterFloat64</dataType></field>
+        <field><name>Y</name><dataType>MeterFloat64</dataType></field>
+        <field><name>Z</name><dataType>MeterFloat64</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>VelocityVectorStruct</name>
+        <semantics>Linear velocity vector in meters/second.</semantics>
+        <field><name>XVelocity</name><dataType>VelocityMeterPerSecondFloat32</dataType></field>
+        <field><name>YVelocity</name><dataType>VelocityMeterPerSecondFloat32</dataType></field>
+        <field><name>ZVelocity</name><dataType>VelocityMeterPerSecondFloat32</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>AccelerationVectorStruct</name>
+        <field><name>XAcceleration</name><dataType>AccelerationMeterPerSecondSquaredFloat32</dataType></field>
+        <field><name>YAcceleration</name><dataType>AccelerationMeterPerSecondSquaredFloat32</dataType></field>
+        <field><name>ZAcceleration</name><dataType>AccelerationMeterPerSecondSquaredFloat32</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>OrientationStruct</name>
+        <semantics>Tait-Bryan Euler angles (psi, theta, phi) in radians.</semantics>
+        <field><name>Psi</name><dataType>AngleRadianFloat32</dataType></field>
+        <field><name>Theta</name><dataType>AngleRadianFloat32</dataType></field>
+        <field><name>Phi</name><dataType>AngleRadianFloat32</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>AngularVelocityVectorStruct</name>
+        <field><name>XAngularVelocity</name><dataType>AngularVelocityRadianPerSecondFloat32</dataType></field>
+        <field><name>YAngularVelocity</name><dataType>AngularVelocityRadianPerSecondFloat32</dataType></field>
+        <field><name>ZAngularVelocity</name><dataType>AngularVelocityRadianPerSecondFloat32</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>DimensionVectorStruct</name>
+        <field><name>XAxisLength</name><dataType>MeterFloat32</dataType></field>
+        <field><name>YAxisLength</name><dataType>MeterFloat32</dataType></field>
+        <field><name>ZAxisLength</name><dataType>MeterFloat32</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>MarkingStruct</name>
+        <field><name>MarkingEncodingType</name><dataType>MarkingEncodingEnum8</dataType></field>
+        <field><name>MarkingData</name><dataType>MarkingDataArray11</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>ArticulatedParameterStruct</name>
+        <field><name>ArticulatedParameterChange</name><dataType>UnsignedInteger8</dataType></field>
+        <field><name>PartAttachedTo</name><dataType>UnsignedInteger16</dataType></field>
+        <field><name>ParameterValue</name><dataType>HLAfloat32BE</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>SpatialStaticStruct</name>
+        <field><name>WorldLocation</name><dataType>WorldLocationStruct</dataType></field>
+        <field><name>IsFrozen</name><dataType>HLAboolean</dataType></field>
+        <field><name>Orientation</name><dataType>OrientationStruct</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>SpatialFPStruct</name>
+        <field><name>WorldLocation</name><dataType>WorldLocationStruct</dataType></field>
+        <field><name>IsFrozen</name><dataType>HLAboolean</dataType></field>
+        <field><name>Orientation</name><dataType>OrientationStruct</dataType></field>
+        <field><name>VelocityVector</name><dataType>VelocityVectorStruct</dataType></field>
+      </fixedRecordData>
+      <fixedRecordData>
+        <name>SpatialRVWStruct</name>
+        <field><name>WorldLocation</name><dataType>WorldLocationStruct</dataType></field>
+        <field><name>IsFrozen</name><dataType>HLAboolean</dataType></field>
+        <field><name>Orientation</name><dataType>OrientationStruct</dataType></field>
+        <field><name>VelocityVector</name><dataType>VelocityVectorStruct</dataType></field>
+        <field><name>AccelerationVector</name><dataType>AccelerationVectorStruct</dataType></field>
+        <field><name>AngularVelocity</name><dataType>AngularVelocityVectorStruct</dataType></field>
+      </fixedRecordData>
+    </fixedRecordDataTypes>
+
+    <variantRecordDataTypes>
+      <variantRecordData>
+        <name>SpatialVariantStruct</name>
+        <discriminant>DeadReckoningAlgorithm</discriminant>
+        <dataType>DeadReckoningAlgorithmEnum8</dataType>
+        <semantics>Discriminated union selecting the dead-reckoning spatial payload.</semantics>
+        <alternative>
+          <enumerator>Static</enumerator>
+          <name>SpatialStatic</name>
+          <dataType>SpatialStaticStruct</dataType>
+        </alternative>
+        <alternative>
+          <enumerator>DRM_FPW</enumerator>
+          <name>SpatialFPW</name>
+          <dataType>SpatialFPStruct</dataType>
+        </alternative>
+        <alternative>
+          <enumerator>DRM_RVW</enumerator>
+          <name>SpatialRVW</name>
+          <dataType>SpatialRVWStruct</dataType>
+        </alternative>
+      </variantRecordData>
+    </variantRecordDataTypes>
+  </dataTypes>
+</objectModel>

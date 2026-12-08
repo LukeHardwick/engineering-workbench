@@ -1,0 +1,155 @@
+{
+  "name": "team-sim-domain",
+  "displayName": "Engineering Workbench: DDS & HLA",
+  "description": "DDS IDL / QoS XML validator, RxO compatibility checker, and HLA IEEE 1516-2010 RPR-FOM XML explorer for simulation engineers.",
+  "version": "0.1.0",
+  "publisher": "lukehardwick",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LukeHardwick/engineering-workbench.git",
+    "directory": "extensions/sim-domain"
+  },
+  "bugs": {
+    "url": "https://github.com/LukeHardwick/engineering-workbench/issues"
+  },
+  "homepage": "https://github.com/LukeHardwick/engineering-workbench/tree/main/extensions/sim-domain#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Visualization"
+  ],
+  "extensionDependencies": [
+    "lukehardwick.engineering-workbench"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:idl",
+    "onLanguage:xml",
+    "workspaceContains:**/*.idl",
+    "onView:simDomain.dds",
+    "onView:simDomain.fom",
+    "onCommand:simDomain.openInspector",
+    "onCommand:simDomain.validateWorkspace",
+    "onCommand:simDomain.refresh"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "idl",
+        "aliases": [
+          "OMG IDL",
+          "DDS IDL",
+          "idl"
+        ],
+        "extensions": [
+          ".idl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "idl",
+        "scopeName": "source.idl",
+        "path": "./syntaxes/idl.tmLanguage.json"
+      }
+    ],
+    "views": {
+      "engineering-workbench": [
+        {
+          "id": "simDomain.dds",
+          "name": "DDS IDL & QoS",
+          "when": "simDomain.hasDdsFiles"
+        },
+        {
+          "id": "simDomain.fom",
+          "name": "HLA RPR-FOM",
+          "when": "simDomain.hasFomFiles"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "simDomain.refresh",
+        "title": "Sim Domain: Refresh DDS & HLA Workspace",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "simDomain.openInspector",
+        "title": "Sim Domain: Open DDS & HLA Inspector",
+        "icon": "$(telescope)"
+      },
+      {
+        "command": "simDomain.validateWorkspace",
+        "title": "Sim Domain: Validate DDS IDL, QoS & HLA FOM Files",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "simDomain.revealLocation",
+        "title": "Sim Domain: Go to Definition"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "simDomain.revealLocation",
+          "when": "false"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "simDomain.openInspector",
+          "when": "resourceLangId == idl || resourceLangId == xml",
+          "group": "navigation"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "simDomain.openInspector",
+          "when": "view == simDomain.dds || view == simDomain.fom",
+          "group": "navigation"
+        },
+        {
+          "command": "simDomain.validateWorkspace",
+          "when": "view == simDomain.dds || view == simDomain.fom",
+          "group": "navigation"
+        },
+        {
+          "command": "simDomain.refresh",
+          "when": "view == simDomain.dds || view == simDomain.fom",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Sim Domain (DDS & HLA)",
+      "properties": {
+        "simDomain.idl.warnUnbounded": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn on unbounded DDS IDL strings and sequences (recommended for deterministic real-time simulation memory allocation)."
+        },
+        "simDomain.validateOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically validate DDS IDL, DDS QoS XML, and HLA FOM XML files on open, edit, and save."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && svelte-check --tsconfig tsconfig.webview.json",
+    "test": "node --test dist-test/test/*.test.js",
+    "pretest": "tsc -p tsconfig.test.json",
+    "package": "node esbuild.mjs && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@team-ext/ui": "0.1.0"
+  }
+}

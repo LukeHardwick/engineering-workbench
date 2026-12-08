@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dds xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <profiles>
+    <data_writer profile_name="fastdds_entity_state" is_default_profile="true">
+      <qos>
+        <reliability>
+          <kind>BEST_EFFORT</kind>
+        </reliability>
+        <durability>
+          <kind>VOLATILE</kind>
+        </durability>
+        <history>
+          <kind>KEEP_LAST</kind>
+          <depth>1</depth>
+        </history>
+        <deadline>
+          <period>
+            <sec>0</sec>
+            <nanosec>100000000</nanosec>
+          </period>
+        </deadline>
+      </qos>
+    </data_writer>
+
+    <data_reader profile_name="fastdds_entity_state" is_default_profile="true">
+      <qos>
+        <reliability>
+          <kind>BEST_EFFORT</kind>
+        </reliability>
+        <durability>
+          <kind>VOLATILE</kind>
+        </durability>
+        <history>
+          <kind>KEEP_LAST</kind>
+          <depth>1</depth>
+        </history>
+        <deadline>
+          <period>
+            <sec>0</sec>
+            <nanosec>250000000</nanosec>
+          </period>
+        </deadline>
+      </qos>
+    </data_reader>
+
+    <data_writer profile_name="fastdds_warfare_events">
+      <qos>
+        <reliability>
+          <kind>RELIABLE</kind>
+        </reliability>
+        <durability>
+          <kind>TRANSIENT_LOCAL</kind>
+        </durability>
+        <history>
+          <kind>KEEP_LAST</kind>
+          <depth>32</depth>
+        </history>
+        <resource_limits>
+          <max_samples>1024</max_samples>
+          <max_instances>64</max_instances>
+          <max_samples_per_instance>32</max_samples_per_instance>
+        </resource_limits>
+      </qos>
+    </data_writer>
+
+    <data_reader profile_name="fastdds_warfare_events">
+      <qos>
+        <reliability>
+          <kind>RELIABLE</kind>
+        </reliability>
+        <durability>
+          <kind>TRANSIENT_LOCAL</kind>
+        </durability>
+        <history>
+          <kind>KEEP_LAST</kind>
+          <depth>32</depth>
+        </history>
+      </qos>
+    </data_reader>
+
+    <data_writer profile_name="fastdds_federation_config">
+      <qos>
+        <reliability>
+          <kind>RELIABLE</kind>
+        </reliability>
+        <durability>
+          <kind>PERSISTENT</kind>
+        </durability>
+        <ownership>
+          <kind>EXCLUSIVE</kind>
+        </ownership>
+      </qos>
+    </data_writer>
+
+    <data_reader profile_name="fastdds_federation_config">
+      <qos>
+        <reliability>
+          <kind>RELIABLE</kind>
+        </reliability>
+        <durability>
+          <kind>TRANSIENT_LOCAL</kind>
+        </durability>
+        <ownership>
+          <kind>EXCLUSIVE</kind>
+        </ownership>
+      </qos>
+    </data_reader>
+  </profiles>
+</dds>

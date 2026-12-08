@@ -1,0 +1,9 @@
+**
+# Ship the bundles only; source maps (dist/*.map) roughly double the .vsix and aren't needed by users.
+!dist/*.js
+!dist/*.css
+!media/**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE

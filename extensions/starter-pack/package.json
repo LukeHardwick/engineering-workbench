@@ -1,0 +1,35 @@
+{
+  "name": "team-starter-pack",
+  "displayName": "Engineering Workbench Starter Pack",
+  "description": "Extension Pack of common C++, C#, Java, XML and Git extensions.",
+  "version": "0.1.0",
+  "publisher": "lukehardwick",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LukeHardwick/engineering-workbench.git",
+    "directory": "extensions/starter-pack"
+  },
+  "bugs": {
+    "url": "https://github.com/LukeHardwick/engineering-workbench/issues"
+  },
+  "homepage": "https://github.com/LukeHardwick/engineering-workbench/tree/main/extensions/starter-pack#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Extension Packs"
+  ],
+  "extensionPack": [
+    "ms-vscode.cpptools",
+    "ms-vscode.cmake-tools",
+    "ms-dotnettools.csdevkit",
+    "vscjava.vscode-java-pack",
+    "redhat.vscode-xml",
+    "eamodio.gitlens",
+    "editorconfig.editorconfig"
+  ],
+  "scripts": {
+    "package": "vsce package --no-dependencies"
+  }
+}

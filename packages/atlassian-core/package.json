@@ -1,0 +1,26 @@
+{
+  "name": "@team-ext/atlassian-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mocks": {
+      "types": "./dist/providers/mockProviders.d.ts",
+      "default": "./dist/providers/mockProviders.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "bench": "node --expose-gc --experimental-strip-types test/bench.ts",
+    "profile": "node --expose-gc --experimental-strip-types test/bench.ts --profile"
+  }
+}

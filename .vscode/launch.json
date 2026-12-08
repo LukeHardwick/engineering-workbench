@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Engineering Workbench (Single Pane + Sim Domain)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/single-pane",
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/sim-domain",
+        "${workspaceFolder}"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/extensions/single-pane/dist/**/*.js",
+        "${workspaceFolder}/extensions/sim-domain/dist/**/*.js"
+      ],
+      "preLaunchTask": "build:single-pane"
+    },
+    {
+      "name": "Run Sim Domain on Samples Folder",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/single-pane",
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/sim-domain",
+        "${workspaceFolder}/extensions/sim-domain/samples"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/extensions/single-pane/dist/**/*.js",
+        "${workspaceFolder}/extensions/sim-domain/dist/**/*.js"
+      ],
+      "preLaunchTask": "build:single-pane"
+    }
+  ]
+}

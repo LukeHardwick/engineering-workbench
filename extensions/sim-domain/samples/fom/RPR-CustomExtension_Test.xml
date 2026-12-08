@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Intentional diagnostics test FOM extension module.
+  Expected diagnostics in VS Code Problems panel:
+  1. fom.invalidSharing   on UnmannedAerialVehicle (<sharing>PublishOnly</sharing>)
+  2. fom.duplicateAttribute on UnmannedAerialVehicle (duplicate AutonomyMode)
+  3. fom.unknownDataType  on HypersonicMunition (UnregisteredThermalProfileStruct)
+-->
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010">
+  <modelIdentification>
+    <name>SimTeam-CustomExtension-DiagnosticsTest</name>
+    <type>FOM</type>
+    <version>0.1</version>
+  </modelIdentification>
+
+  <objects>
+    <objectClass>
+      <name>HLAobjectRoot</name>
+      <objectClass>
+        <name>BaseEntity</name>
+        <objectClass>
+          <name>PhysicalEntity</name>
+          <objectClass>
+            <name>Platform</name>
+            <objectClass>
+              <name>Aircraft</name>
+              <objectClass>
+                <name>UnmannedAerialVehicle</name>
+                <!-- Intentional warning: invalid sharing enum -->
+                <sharing>PublishOnly</sharing>
+                <semantics>Autonomous or remotely piloted air platform extension.</semantics>
+                <attribute>
+                  <name>AutonomyMode</name>
+                  <dataType>AutonomyModeEnum8</dataType>
+                  <sharing>PublishSubscribe</sharing>
+                  <transportation>HLAreliable</transportation>
+                  <order>Receive</order>
+                </attribute>
+                <!-- Intentional error: duplicate attribute in same class -->
+                <attribute>
+                  <name>AutonomyMode</name>
+                  <dataType>AutonomyModeEnum8</dataType>
+                  <sharing>PublishSubscribe</sharing>
+                </attribute>
+                <attribute>
+                  <name>DataLinkHeartbeat</name>
+                  <dataType>UnsignedInteger32</dataType>
+                  <sharing>PublishSubscribe</sharing>
+                  <transportation>HLAbestEffort</transportation>
+                  <order>TimeStamp</order>
+                </attribute>
+              </objectClass>
+            </objectClass>
+          </objectClass>
+
+          <objectClass>
+            <name>Munition</name>
+            <objectClass>
+              <name>HypersonicMunition</name>
+              <sharing>PublishSubscribe</sharing>
+              <attribute>
+                <name>ThermalSignature</name>
+                <!-- Intentional warning: unresolved dataType across all FOM modules -->
+                <dataType>UnregisteredThermalProfileStruct</dataType>
+                <sharing>PublishSubscribe</sharing>
+                <transportation>HLAbestEffort</transportation>
+                <order>TimeStamp</order>
+              </attribute>
+            </objectClass>
+          </objectClass>
+        </objectClass>
+      </objectClass>
+    </objectClass>
+  </objects>
+
+  <dataTypes>
+    <enumeratedDataTypes>
+      <enumeratedData>
+        <name>AutonomyModeEnum8</name>
+        <representation>HLAoctet</representation>
+        <enumerator><name>Manual</name><value>0</value></enumerator>
+        <enumerator><name>Waypoint</name><value>1</value></enumerator>
+        <enumerator><name>CollaborativeSwarm</name><value>2</value></enumerator>
+      </enumeratedData>
+    </enumeratedDataTypes>
+  </dataTypes>
+</objectModel>

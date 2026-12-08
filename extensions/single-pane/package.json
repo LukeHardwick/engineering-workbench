@@ -1,0 +1,510 @@
+{
+  "name": "engineering-workbench",
+  "displayName": "Engineering Workbench",
+  "description": "One VS Code tab for self-hosted Jira, Bitbucket and Bamboo (Server / Data Center): a Needs Attention inbox, issues, pull requests, builds and boards, with details side by side.",
+  "version": "0.2.0",
+  "publisher": "lukehardwick",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LukeHardwick/engineering-workbench.git",
+    "directory": "extensions/single-pane"
+  },
+  "bugs": {
+    "url": "https://github.com/LukeHardwick/engineering-workbench/issues"
+  },
+  "homepage": "https://github.com/LukeHardwick/engineering-workbench/tree/main/extensions/single-pane#readme",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In Restricted Mode, Git branch context and branch / PR creation are disabled. Server URLs, usernames, auth types and TLS settings are always read from your user settings, never from workspace settings."
+    }
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:engineeringWorkbench.inbox",
+    "onWebviewPanel:engineeringWorkbench.workbench",
+    "onCommand:engineeringWorkbench.openWorkbench",
+    "onCommand:engineeringWorkbench.configureConnection",
+    "onCommand:engineeringWorkbench.doctor",
+    "onCommand:engineeringWorkbench.openBoard",
+    "onCommand:engineeringWorkbench.createIssue",
+    "onCommand:engineeringWorkbench.selectJiraFilter",
+    "onCommand:engineeringWorkbench.refreshAll",
+    "onLanguage:java",
+    "onLanguage:csharp",
+    "onLanguage:cpp",
+    "onLanguage:c",
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "engineering-workbench",
+          "title": "Engineering Workbench",
+          "icon": "media/team-hub.svg"
+        }
+      ]
+    },
+    "views": {
+      "engineering-workbench": [
+        {
+          "id": "engineeringWorkbench.inbox",
+          "name": "Needs Attention"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "engineeringWorkbench.refreshAll",
+        "title": "Workbench: Refresh All",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "engineeringWorkbench.configureConnection",
+        "title": "Workbench: Configure Connection",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "engineeringWorkbench.doctor",
+        "title": "Workbench: Doctor (Run Diagnostics)",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "engineeringWorkbench.openBoard",
+        "title": "Workbench: Open Jira Board",
+        "icon": "$(project)"
+      },
+      {
+        "command": "engineeringWorkbench.createIssue",
+        "title": "Workbench: Create Jira Issue",
+        "icon": "$(add)"
+      },
+      {
+        "command": "engineeringWorkbench.selectJiraFilter",
+        "title": "Workbench: Switch Jira Filter",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "engineeringWorkbench.selectJiraGroupBy",
+        "title": "Workbench: Group Issues",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "engineeringWorkbench.openLocalFileFromDiff",
+        "title": "Workbench: Open Local Workspace File",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "engineeringWorkbench.createPrInlineComment",
+        "title": "Post Comment"
+      },
+      {
+        "command": "engineeringWorkbench.createPrInlineTask",
+        "title": "Post as Task"
+      },
+      {
+        "command": "engineeringWorkbench.openIssue",
+        "title": "Workbench: Open Jira Issue"
+      },
+      {
+        "command": "engineeringWorkbench.openPr",
+        "title": "Workbench: Open Bitbucket PR"
+      },
+      {
+        "command": "engineeringWorkbench.openBuild",
+        "title": "Workbench: Open Bamboo Build"
+      },
+      {
+        "command": "engineeringWorkbench.triggerBuild",
+        "title": "Workbench: Trigger / Re-run Bamboo Build",
+        "icon": "$(play)"
+      },
+      {
+        "command": "engineeringWorkbench.stopBuild",
+        "title": "Workbench: Stop Running Bamboo Build",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "engineeringWorkbench.createBranchFromIssue",
+        "title": "Workbench: Create Git Branch from Issue",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "engineeringWorkbench.createPrFromBranch",
+        "title": "Workbench: Create Bitbucket PR from Current Branch",
+        "icon": "$(git-pull-request-create)"
+      },
+      {
+        "command": "engineeringWorkbench.openInBrowser",
+        "title": "Workbench: Open in Browser",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "engineeringWorkbench.openWorkbench",
+        "title": "Workbench: Open Engineering Workbench",
+        "icon": "$(window)"
+      },
+      {
+        "command": "engineeringWorkbench.inbox.whatsNext",
+        "title": "Workbench: What's Next?",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "engineeringWorkbench.inbox.refresh",
+        "title": "Workbench: Refresh Needs Attention",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "engineeringWorkbench.inbox.markAllRead",
+        "title": "Workbench: Mark All as Read",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "engineeringWorkbench.inbox.restoreHidden",
+        "title": "Workbench: Restore Snoozed & Done Items"
+      },
+      {
+        "command": "engineeringWorkbench.inbox.open",
+        "title": "Workbench: Open Inbox Item"
+      },
+      {
+        "command": "engineeringWorkbench.inbox.markDone",
+        "title": "Mark Done",
+        "icon": "$(check)"
+      },
+      {
+        "command": "engineeringWorkbench.inbox.snooze",
+        "title": "Snooze…",
+        "icon": "$(clock)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "engineeringWorkbench.openIssue",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.openPr",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.openBuild",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.stopBuild",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.createBranchFromIssue",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.openInBrowser",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.inbox.open",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.inbox.markDone",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.inbox.snooze",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.openLocalFileFromDiff",
+          "when": "resourceScheme == engineering-workbench-bb"
+        },
+        {
+          "command": "engineeringWorkbench.createPrInlineComment",
+          "when": "false"
+        },
+        {
+          "command": "engineeringWorkbench.createPrInlineTask",
+          "when": "false"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "engineeringWorkbench.createPrInlineComment",
+          "when": "commentController == engineeringWorkbench.prComments"
+        },
+        {
+          "command": "engineeringWorkbench.createPrInlineTask",
+          "when": "commentController == engineeringWorkbench.prComments"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "engineeringWorkbench.openLocalFileFromDiff",
+          "when": "resourceScheme == engineering-workbench-bb",
+          "group": "navigation"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "engineeringWorkbench.openWorkbench",
+          "when": "view == engineeringWorkbench.inbox",
+          "group": "navigation@0"
+        },
+        {
+          "command": "engineeringWorkbench.inbox.whatsNext",
+          "when": "view == engineeringWorkbench.inbox",
+          "group": "navigation@1"
+        },
+        {
+          "command": "engineeringWorkbench.inbox.markAllRead",
+          "when": "view == engineeringWorkbench.inbox",
+          "group": "navigation@2"
+        },
+        {
+          "command": "engineeringWorkbench.inbox.refresh",
+          "when": "view == engineeringWorkbench.inbox",
+          "group": "navigation@3"
+        },
+        {
+          "command": "engineeringWorkbench.inbox.restoreHidden",
+          "when": "view == engineeringWorkbench.inbox",
+          "group": "inbox@1"
+        },
+        {
+          "command": "engineeringWorkbench.configureConnection",
+          "when": "view == engineeringWorkbench.inbox",
+          "group": "inbox@2"
+        },
+        {
+          "command": "engineeringWorkbench.doctor",
+          "when": "view == engineeringWorkbench.inbox",
+          "group": "inbox@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "engineeringWorkbench.inbox.snooze",
+          "when": "view == engineeringWorkbench.inbox && viewItem == inboxItem",
+          "group": "inline@1"
+        },
+        {
+          "command": "engineeringWorkbench.inbox.markDone",
+          "when": "view == engineeringWorkbench.inbox && viewItem == inboxItem",
+          "group": "inline@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Engineering Workbench",
+      "properties": {
+        "engineeringWorkbench.mode": {
+          "type": "string",
+          "enum": [
+            "demo",
+            "live"
+          ],
+          "default": "demo",
+          "description": "Use 'demo' for built-in simulation sample data, or 'live' to connect to your own Jira, Bitbucket & Bamboo servers."
+        },
+        "engineeringWorkbench.jira.baseUrl": {
+          "scope": "machine",
+          "type": "string",
+          "default": "",
+          "description": "Base URL of your self-hosted Jira Server / Data Center instance (e.g. https://jira.internal.company)."
+        },
+        "engineeringWorkbench.jira.authType": {
+          "scope": "machine",
+          "type": "string",
+          "enum": [
+            "pat",
+            "basic",
+            "cookie"
+          ],
+          "default": "pat",
+          "description": "Authentication mode for Jira. Secrets are stored in VS Code SecretStorage, never in settings.json."
+        },
+        "engineeringWorkbench.jira.username": {
+          "scope": "machine",
+          "type": "string",
+          "default": "",
+          "description": "Jira username (required only for Basic Auth)."
+        },
+        "engineeringWorkbench.jira.jql": {
+          "type": "string",
+          "default": "assignee = currentUser() AND resolution = Unresolved ORDER BY updated DESC",
+          "description": "JQL query used by the Custom JQL preset in the Workbench Issues tab."
+        },
+        "engineeringWorkbench.jira.groupBy": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "status",
+            "epic"
+          ],
+          "default": "flat",
+          "description": "Default grouping for the Workbench Issues tab (Flat List, Group by Status, or Group by Epic). Changing it in the Workbench is remembered."
+        },
+        "engineeringWorkbench.jira.pinnedCreateFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "Acceptance Criteria",
+            "Story Points"
+          ],
+          "description": "Optional Jira Create Screen field display names to always show directly in the main Create Issue form."
+        },
+        "engineeringWorkbench.bitbucket.baseUrl": {
+          "scope": "machine",
+          "type": "string",
+          "default": "",
+          "description": "Base URL of your self-hosted Bitbucket Server / Data Center instance (e.g. https://bitbucket.internal.company)."
+        },
+        "engineeringWorkbench.bitbucket.authType": {
+          "scope": "machine",
+          "type": "string",
+          "enum": [
+            "pat",
+            "basic",
+            "cookie"
+          ],
+          "default": "pat",
+          "description": "Authentication mode for Bitbucket. Secrets are stored in VS Code SecretStorage."
+        },
+        "engineeringWorkbench.bitbucket.username": {
+          "scope": "machine",
+          "type": "string",
+          "default": "",
+          "description": "Bitbucket username (used for Basic Auth and for Approve / Needs Work actions)."
+        },
+        "engineeringWorkbench.bitbucket.confirmApprove": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask for confirmation before marking a Bitbucket Pull Request as Approved."
+        },
+        "engineeringWorkbench.bitbucket.defaultReviewers": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "Default Bitbucket reviewer usernames per repository, keyed by 'PROJECT/repo-slug' (e.g. {\"SIM/dds-core\": [\"alex\", \"jordan\"]})."
+        },
+        "engineeringWorkbench.bamboo.baseUrl": {
+          "scope": "machine",
+          "type": "string",
+          "default": "",
+          "description": "Base URL of your self-hosted Bamboo 8.x/9.x+ Server / Data Center instance (e.g. https://bamboo.internal.company)."
+        },
+        "engineeringWorkbench.bamboo.authType": {
+          "scope": "machine",
+          "type": "string",
+          "enum": [
+            "pat",
+            "basic",
+            "cookie"
+          ],
+          "default": "pat",
+          "description": "Authentication mode for Bamboo. Secrets are stored in VS Code SecretStorage."
+        },
+        "engineeringWorkbench.bamboo.username": {
+          "scope": "machine",
+          "type": "string",
+          "default": "",
+          "description": "Bamboo username (required only for Basic Auth)."
+        },
+        "engineeringWorkbench.bamboo.pinnedPlans": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Optional list of Bamboo plan keys (e.g. ['SIM-DDS', 'SIM-HLA']) to filter the Workbench Builds tab."
+        },
+        "engineeringWorkbench.bamboo.confirmBuildActions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask for confirmation before triggering, re-running, or stopping a Bamboo build."
+        },
+        "engineeringWorkbench.bamboo.notifyOnBuildFinish": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a notification when the active branch's Bamboo build finishes (Successful or Failed)."
+        },
+        "engineeringWorkbench.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "description": "Automatically refresh Jira, Bitbucket, and Bamboo views every N minutes while VS Code is focused (0 to disable)."
+        },
+        "engineeringWorkbench.tls.caCertPath": {
+          "scope": "machine",
+          "type": "string",
+          "default": "",
+          "description": "Optional path to a corporate CA certificate bundle (.pem) for HTTPS servers signed by a private CA."
+        },
+        "engineeringWorkbench.tls.rejectUnauthorized": {
+          "scope": "machine",
+          "type": "boolean",
+          "default": true,
+          "description": "Verify TLS certificates for your servers. Prefer setting caCertPath over disabling this."
+        },
+        "engineeringWorkbench.hover.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Jira ticket summary when hovering over Jira keys (e.g. SIM-142) in code and comments."
+        },
+        "engineeringWorkbench.inbox.pollIntervalSeconds": {
+          "type": "number",
+          "default": 120,
+          "minimum": 0,
+          "description": "How often the Needs Attention inbox polls Jira, Bitbucket and Bamboo, in seconds (minimum 30; 0 disables background polling). Polling pauses while the VS Code window is unfocused and backs off after errors."
+        }
+      }
+    },
+    "viewsWelcome": [
+      {
+        "view": "engineeringWorkbench.inbox",
+        "contents": "Everything else (issues, pull requests, builds and the team board) lives in the Workbench.\n[Open Workbench](command:engineeringWorkbench.openWorkbench)\n[Configure Connection](command:engineeringWorkbench.configureConnection)"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && svelte-check --tsconfig tsconfig.webview.json",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "node --test dist-test/test/*.test.js",
+    "package": "node esbuild.mjs && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@team-ext/atlassian-core": "0.1.0",
+    "@team-ext/ui": "0.1.0"
+  },
+  "keywords": [
+    "jira",
+    "bitbucket",
+    "bamboo",
+    "atlassian",
+    "data center",
+    "pull requests",
+    "code review",
+    "ci"
+  ]
+}

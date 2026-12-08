@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <types>
+    <module name="SimXml">
+      <enum name="SensorMode">
+        <enumerator name="OFF" value="0"/>
+        <enumerator name="STANDBY" value="1"/>
+        <enumerator name="SEARCH" value="2"/>
+        <enumerator name="TRACK_WHILE_SCAN" value="3"/>
+        <enumerator name="SINGLE_TARGET_TRACK" value="4"/>
+      </enum>
+
+      <enum name="TrackClassification">
+        <enumerator name="UNKNOWN" value="0"/>
+        <enumerator name="FRIENDLY" value="1"/>
+        <enumerator name="HOSTILE" value="2"/>
+        <enumerator name="NEUTRAL" value="3"/>
+        <enumerator name="SUSPECT" value="4"/>
+      </enum>
+
+      <struct name="GeoPoint" nested="true">
+        <member name="latitude_deg" type="float64" id="1"/>
+        <member name="longitude_deg" type="float64" id="2"/>
+        <member name="altitude_msl_m" type="float32" id="3"/>
+      </struct>
+
+      <struct name="Quaternion" nested="true">
+        <member name="w" type="float32" id="1"/>
+        <member name="x" type="float32" id="2"/>
+        <member name="y" type="float32" id="3"/>
+        <member name="z" type="float32" id="4"/>
+      </struct>
+
+      <struct name="EntityRef" nested="true">
+        <member name="site_id" type="uint16" id="1"/>
+        <member name="app_id" type="uint16" id="2"/>
+        <member name="entity_num" type="uint16" id="3"/>
+      </struct>
+
+      <typedef name="CallsignString" type="string" stringMaxLength="32"/>
+    </module>
+  </types>
+</dds>

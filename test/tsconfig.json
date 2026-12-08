@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "..",
+    "outDir": "./dist",
+    "noEmit": false
+  },
+  "include": [
+    "e2e/**/*.ts",
+    "vscode-e2e/**/*.ts"
+  ]
+}
